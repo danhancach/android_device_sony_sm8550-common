@@ -1,0 +1,11 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 2d46bff..6e58e2a 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -26,6 +26,5 @@
+                 <action android:name="com.qualcomm.wfd.service.WfdService"/>
+             </intent-filter>
+         </service>
+-        <uses-native-library android:name=".WfdService" android:required="true"/>
+     </application>
+ </manifest>

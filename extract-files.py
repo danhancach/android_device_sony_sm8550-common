@@ -145,6 +145,15 @@ blob_fixups: blob_fixups_user_type = {
         'android.media.audio.common.types-V4-cpp.so',
         'android.media.audio.common.types-V5-cpp.so',
     ),
+    # Go the uses-native-library .WfdService khong ton tai trong manifest
+    'system_ext/priv-app/WfdService/WfdService.apk': blob_fixup()
+        .apktool_patch('blob-patches/WfdService.patch'),
+    # sm8550 khong co sysfs boot_slpi, tranh shell timeout 61s luc boot
+    'vendor/etc/init/init.vendor.sensors.rc': blob_fixup()
+        .regex_replace(
+            r'[ \t]*exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init\.qti\.write\.sh /sys/kernel/boot_slpi/boot 1\r?\n\r?\n?',
+            '',
+        ),
     (
         'vendor/bin/poweropt-service',
         'vendor/lib64/libaodoptfeature.so',
