@@ -100,4 +100,7 @@
          immediately after the country code is sent to the driver (if the method returns a
          success). -->
     <bool name="config_wifiDriverSupportedNl80211RegChangedEvent">true</bool>
+
+    <!-- Cau hinh kich thuoc bo dem TCP cho Wi-Fi (rmem_min,rmem_def,rmem_max,wmem_min,wmem_def,wmem_max) -->
+    <string translatable="false" name="config_wifi_tcp_buffers">524288,1048576,67108864,262144,524288,16777216</string>
 </resources>
