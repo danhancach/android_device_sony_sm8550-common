@@ -41,6 +41,58 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
 
+def blob_fixup_shsusrd_clamp_stat_guards(ctx, file, file_path, *args, **kwargs):
+    # Guard thong ke cua QTI abort khi counter tran/am o first-cycle (node tai dung).
+    # Thay b.cond -> csel Rx, xzr, Rx, cond (va retarget carry 0x1d988 -> store) de bo mau, tu hoi phuc.
+    patches = (
+        # shsusr_netdev_ht_update_node (7 site underflow delta)
+        (0x28230, 0x54000FA3, 0x9A8833E8),
+        (0x28244, 0x54000F03, 0x9A8933E9),
+        (0x28258, 0x54000E63, 0x9A8833E8),
+        (0x2826C, 0x54000DC3, 0x9A8933E9),
+        (0x28280, 0x54000D23, 0x9A8833E8),
+        (0x28294, 0x54000C83, 0x9A8933E9),
+        (0x282A8, 0x54000BE3, 0x9A8833E8),
+        # shsusr_update_ht_node (4 site flow stats)
+        (0x1D988, 0x1400008C, 0x14000051),
+        (0x1DAEC, 0x54000662, 0x9A8A23EA),
+        (0x1DB34, 0x54000463, 0x9A8A33EA),
+        (0x1DB4C, 0x54000362, 0x9A8923E9),
+        # shsusr_read_netdev + read_top_flows + read_gold_flows (16 site tong/dem/delta)
+        (0x20944, 0x54004F22, 0x9A8823E8),
+        (0x223B0, 0x5400E103, 0x9A8933E9),
+        (0x2313C, 0x54007462, 0x9A8823E8),
+        (0x23724, 0x54004563, 0x9A8933E9),
+        (0x24A08, 0x5401BBE2, 0x9A9C23FC),
+        (0x24A74, 0x5401B882, 0x9A9723F7),
+        (0x24A80, 0x5401B822, 0x9A9623F6),
+        (0x25DE4, 0x54011D02, 0x9A9523F5),
+        (0x25DF0, 0x54011CA2, 0x9A9423F4),
+        (0x25DFC, 0x54011C42, 0x9A9823F8),
+        (0x25E2C, 0x54009BC3, 0x9A8A33EA),
+        (0x25E44, 0x54011A02, 0x9A8823E8),
+        (0x27454, 0x54006982, 0x9A8623E6),
+        (0x274B4, 0x54006682, 0x9A8823E8),
+        (0x278F8, 0x54004462, 0x9A8823E8),
+        (0x2792C, 0x540042C2, 0x9A8823E8),
+    )
+    with open(file_path, 'r+b') as f:
+        for off, old_w, new_w in patches:
+            f.seek(off)
+            raw = f.read(4)
+            if len(raw) != 4:
+                raise RuntimeError(f'shsusrd short read @{off:#x}')
+            cur = int.from_bytes(raw, 'little')
+            if cur == new_w:
+                continue
+            if cur != old_w:
+                raise RuntimeError(
+                    f'shsusrd patch mismatch @{off:#x}: {cur:#010x} (expected {old_w:#010x})'
+                )
+            f.seek(off)
+            f.write(new_w.to_bytes(4, 'little'))
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -177,6 +229,9 @@ blob_fixups: blob_fixups_user_type = {
     # Bat buoc: moi lan extract/update blobs phai di qua fixup nay.
     'vendor/lib64/libar-pal.so': blob_fixup()
         .call(blob_fixup_dvs_keep_haptic, need_tmp_dir=False),
+    # shsusrd: clamp 27 site guard thong ke (counter tran/am) thay vi SIGABRT.
+    'vendor/bin/shsusrd': blob_fixup()
+        .call(blob_fixup_shsusrd_clamp_stat_guards, need_tmp_dir=False),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
