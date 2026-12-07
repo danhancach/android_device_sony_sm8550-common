@@ -1279,16 +1279,13 @@ system_ext/lib64/libMiscTaWrapper.so:vendor/lib64/libMiscTaWrapper.so
 system_ext/etc/permissions/jp.co.sony.mc.misctasdklibrary.xml
 system_ext/framework/jp.co.sony.mc.misctasdklibrary.jar
 vendor/bin/hw/vendor.semc.hardware.secd@1.1-service
-vendor/bin/hw/vendor.somc.hardware.miscta@1.0-service
 vendor/etc/init/init.taqmi.rc
 vendor/etc/init/vendor.semc.hardware.secd@1.1-service.rc
-vendor/etc/init/vendor.somc.hardware.miscta@1.0-service.rc
 vendor/lib64/libdevice_security_vendor.so
 vendor/lib64/libifaa.so
 vendor/lib64/libmiscta.so
 vendor/lib64/librkp.so
 vendor/lib64/libsuntory.so
-vendor/lib64/vendor.somc.hardware.miscta@1.0.so
 vendor/lib64/vendor.somc.hardware.security.secd@1.1.so
 
 # Secure element

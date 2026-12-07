@@ -144,6 +144,7 @@ PRODUCT_COPY_FILES += \
 
 # DRM
 PRODUCT_PACKAGES += \
+    android.hardware.cas-service.example-lazy \
     android.hardware.drm-service.clearkey
 
 # Enforce generic ramdisk allow list
