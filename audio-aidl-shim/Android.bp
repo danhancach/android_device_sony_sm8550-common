@@ -1,8 +1,0 @@
-// wsr-debt: ceiling=chi build khi goi m audio_hidl_shim, khong nam trong PRODUCT_PACKAGES; upgrade=go hoan toan khi vendorimage sach
-cc_binary {
-    name: "audio_hidl_shim",
-    srcs: ["audio_hidl_shim.c"],
-    vendor: true,
-    stem: "audio_hidl_shim",
-    cflags: ["-Wall", "-Werror"],
-}
