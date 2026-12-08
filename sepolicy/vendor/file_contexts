@@ -1,1 +1,2 @@
 /vendor/bin/efs_kt_loader    u:object_r:nv_updater_exec:s0
+/vendor/bin/hw/audiohalservice\.qti    u:object_r:hal_audio_default_exec:s0

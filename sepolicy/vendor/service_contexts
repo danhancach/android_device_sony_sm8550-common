@@ -1,1 +1,2 @@
 vendor.qti.hardware.agm.IAGM/default    u:object_r:hal_audio_service:s0
+vendor.qti.hardware.pal.IPAL/default    u:object_r:hal_audio_service:s0
