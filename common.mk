@@ -48,6 +48,7 @@ PRODUCT_PACKAGES += \
     libagm_compress_plugin \
     libagm_mixer_plugin \
     libagm_pcm_plugin \
+    libaudiohalvendorextn \
     libaudiocorehal.default \
     libaudiocorehal.qti \
     libaudioeffecthal.qti \
@@ -66,6 +67,7 @@ PRODUCT_PACKAGES += \
     libtinycompress \
     libvisualizeraidl \
     libvolumelistener \
+    qtiaudiohalvendorextn \
     sound_trigger.primary.kalama
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8550/audio/primary-hal
