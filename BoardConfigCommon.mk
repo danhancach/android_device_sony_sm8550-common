@@ -153,6 +153,13 @@ TARGET_PROVIDES_LIBAGM := true
 TARGET_PROVIDES_LIBAR_PAL := true
 TARGET_USES_QCOM_MM_AUDIO := true
 
+# Sound Trigger AIDL: build tu source st-hal-ar (khong dung st-hal-ar-legacy HIDL)
+# BoardConfigQcom chi tu them namespace st-hal-ar cho nhom UM_6_1+, kalama nam o
+# UM_5_15 nen phai khai bao thu cong namespace + soong config cho libar-pal.
+PRODUCT_SOONG_NAMESPACES += vendor/qcom/opensource/audio-hal/st-hal-ar
+$(call soong_config_set,qtiaudio,headers_namespace,hardware/qcom-caf/sm8550)
+$(call soong_config_set,qtiaudio,libarpal_namespace,hardware/qcom-caf/sm8550)
+
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs
 

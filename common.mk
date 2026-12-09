@@ -34,7 +34,6 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 # Audio
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth.audio-impl \
-    android.hardware.soundtrigger@2.3-impl \
     audio.bluetooth.default \
     audio.primary.kalama \
     audiohalservice.qti \
@@ -62,12 +61,12 @@ PRODUCT_PACKAGES += \
     libqcomvisualizer \
     libqcomvoiceprocessing \
     libreverbaidl \
+    libsoundtriggerhal.qti \
     libtinycompress \
     libtsrupmixaidl \
     libvisualizeraidl \
     libvolumelistener \
-    qtiaudiohalvendorextn \
-    sound_trigger.primary.kalama
+    qtiaudiohalvendorextn
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8550/audio/primary-hal
 CONFIG_HAL_SRC_DIR := $(AUDIO_HAL_DIR)/configs/kalama
