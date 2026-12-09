@@ -65,6 +65,7 @@ PRODUCT_PACKAGES += \
     libqcomvoiceprocessing \
     libreverbaidl \
     libsoundtriggerhal.qti \
+    libsonyspatializerv2shim \
     libtinycompress \
     libtsrupmixaidl \
     libvisualizeraidl \
@@ -88,7 +89,11 @@ PRODUCT_COPY_FILES += \
 
 ifeq ($(TARGET_SUPPORTS_360RA),true)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_kalama/audio_effects.xml
+    $(LOCAL_PATH)/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_kalama/audio_effects.xml \
+    $(LOCAL_PATH)/prebuilts/spatializer/libtsrmspataidl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtsrmspataidl.so \
+    $(LOCAL_PATH)/prebuilts/spatializer/libtsrspataidl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libtsrspataidl.so \
+    $(LOCAL_PATH)/prebuilts/spatializer/libtxml2a15.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtxml2a15.so \
+    $(LOCAL_PATH)/prebuilts/spatializer/audio_mspat_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_mspat_configuration.xml
 endif
 
 PRODUCT_COPY_FILES += \

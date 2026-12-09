@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<audio_mspat_configuration>
+	<spatializers>
+		<!--360 spatializer-->
+		<spatializer name="Sony" libName="libtsrspataidl.so" uuid="93f04452-e4fe-41cc-91fa-e475b6d1d6a0">
+			<vendor_params>
+				<param value="100"/>
+				<param value="101"/>
+			</vendor_params>
+		</spatializer>
+	</spatializers>
+</audio_mspat_configuration>
