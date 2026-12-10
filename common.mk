@@ -103,7 +103,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/mixer_paths_kalama_qrd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_kalama/mixer_paths_kalama_qrd.xml \
     $(LOCAL_PATH)/audio/resourcemanager_kalama_qrd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_kalama/resourcemanager_kalama_qrd.xml \
     $(LOCAL_PATH)/audio/audio_app_white_list.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_app_white_list.xml \
-    $(LOCAL_PATH)/audio/usecaseKvManager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usecaseKvManager.xml
+    $(LOCAL_PATH)/audio/usecaseKvManager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usecaseKvManager.xml \
+    $(LOCAL_PATH)/prebuilts/dsee/libsonydseeaudioresampler.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libsonydseeaudioresampler.so
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
@@ -217,6 +218,17 @@ PRODUCT_PACKAGES += \
 # Hotword enrollment
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
+
+# DSEE Ultimate DSX/DRX parameter files
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilts/parameter/dsx_param_file.bin:$(TARGET_COPY_OUT_PRODUCT)/etc/parameter/dsx_param_file.bin \
+    $(LOCAL_PATH)/prebuilts/parameter/DrangeparaAAC64.bin:$(TARGET_COPY_OUT_PRODUCT)/etc/parameter/DrangeparaAAC64.bin \
+    $(LOCAL_PATH)/prebuilts/parameter/DrangeparaAAC128.bin:$(TARGET_COPY_OUT_PRODUCT)/etc/parameter/DrangeparaAAC128.bin \
+    $(LOCAL_PATH)/prebuilts/parameter/DrangeparaAAC256.bin:$(TARGET_COPY_OUT_PRODUCT)/etc/parameter/DrangeparaAAC256.bin \
+    $(LOCAL_PATH)/prebuilts/parameter/DrangeparaMP3_128.bin:$(TARGET_COPY_OUT_PRODUCT)/etc/parameter/DrangeparaMP3_128.bin \
+    $(LOCAL_PATH)/prebuilts/parameter/DrangeparaMP3_160.bin:$(TARGET_COPY_OUT_PRODUCT)/etc/parameter/DrangeparaMP3_160.bin \
+    $(LOCAL_PATH)/prebuilts/parameter/DrangeparaMP3_192.bin:$(TARGET_COPY_OUT_PRODUCT)/etc/parameter/DrangeparaMP3_192.bin \
+    $(LOCAL_PATH)/prebuilts/parameter/DrangeparaPCM48.bin:$(TARGET_COPY_OUT_PRODUCT)/etc/parameter/DrangeparaPCM48.bin
 
 # Input
 PRODUCT_COPY_FILES += \
