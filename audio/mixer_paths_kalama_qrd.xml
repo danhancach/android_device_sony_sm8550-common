@@ -661,7 +661,7 @@
         <ctl name="TX_DEC1 Volume" value="84" />
         <ctl name="TX_AIF1_CAP Mixer DEC2" value="1" />
         <ctl name="TX DMIC MUX2" value="DMIC1" />
-        <ctl name="TX_DEC2 Volume" value="84"/>
+        <ctl name="TX_DEC2 Volume" value="85"/>
     </path>
 
     <path name="sony-handset-mic-unprocess-mono">
@@ -687,7 +687,7 @@
         <ctl name="TX_DEC1 Volume" value="84" />
         <ctl name="TX_AIF1_CAP Mixer DEC2" value="1" />
         <ctl name="TX DMIC MUX2" value="DMIC1" />
-        <ctl name="TX_DEC2 Volume" value="84"/>
+        <ctl name="TX_DEC2 Volume" value="85"/>
     </path>
 
     <path name="sony-handset-mic-voicerec-mono">
@@ -713,7 +713,7 @@
         <ctl name="TX_DEC1 Volume" value="84" />
         <ctl name="TX_AIF1_CAP Mixer DEC2" value="1" />
         <ctl name="TX DMIC MUX2" value="DMIC1" />
-        <ctl name="TX_DEC2 Volume" value="84"/>
+        <ctl name="TX_DEC2 Volume" value="85"/>
     </path>
 
     <path name="ultrasound-handset">
