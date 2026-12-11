@@ -66,7 +66,6 @@ PRODUCT_PACKAGES += \
     libreverbaidl \
     libsoundtriggerhal.qti \
     libsonyspatializerv2shim \
-    libsonyznraidl \
     libtinycompress \
     libtsrupmixaidl \
     libvisualizeraidl \
